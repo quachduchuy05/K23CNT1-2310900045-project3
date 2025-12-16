@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin - Showroom</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+</head>
+<body>
+
+<h1>⚙️ TRANG QUẢN TRỊ SHOWROOM</h1>
+
+<p>
+    <a href="/cars">🏠 Trang khách</a>
+</p>
+
+<hr>
+
+<!-- ================== QUẢN LÝ XE ================== -->
+<h2>🚗 QUẢN LÝ XE</h2>
+
+<table border="1" cellpadding="8" cellspacing="0">
+    <tr>
+        <th>ID</th>
+        <th>Tên xe</th>
+        <th>Giá</th>
+        <th>Năm</th>
+        <th>Hành động</th>
+    </tr>
+
+    <tr th:each="c : ${cars}">
+        <td th:text="${c.id}"></td>
+        <td th:text="${c.name}"></td>
+        <td th:text="${c.price}"></td>
+        <td th:text="${c.year}"></td>
+        <td>
+            <a th:href="@{'/admin/car/delete/' + ${c.id}}"
+               onclick="return confirm('Xoá xe này?')">
+                ❌ Xoá
+            </a>
+        </td>
+    </tr>
+</table>
+
+<hr>
+
+<!-- ================== QUẢN LÝ BOOKING ================== -->
+<h2>📅 QUẢN LÝ LỊCH ĐẶT</h2>
+
+<table border="1" cellpadding="8" cellspacing="0">
+    <tr>
+        <th>ID</th>
+        <th>Khách</th>
+        <th>SĐT</th>
+        <th>Ngày</th>
+        <th>Xe</th>
+        <th>Hành động</th>
+    </tr>
+
+    <tr th:each="b : ${bookings}">
+        <td th:text="${b.id}"></td>
+        <td th:text="${b.customerName}"></td>
+        <td th:text="${b.phone}"></td>
+        <td th:text="${b.bookingDate}"></td>
+        <td th:text="${b.car.name}"></td>
+        <td>
+            <a th:href="@{'/admin/booking/delete/' + ${b.id}}"
+               onclick="return confirm('Xoá lịch này?')">
+                ❌ Xoá
+            </a>
+        </td>
+    </tr>
+</table>
+
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin - Quản lý xe</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<nav>
+    <a href="/admin">🚗 Quản lý xe</a> |
+    <a href="/admin/bookings">📅 Quản lý lịch đặt</a> |
+    <a href="/cars">🏠 Trang khách</a>
+</nav>
+
+<hr>
+
+<h1>🚗 ADMIN – QUẢN LÝ XE</h1>
+
+<p style="text-align:center">
+    <a href="/admin/bookings">📋 Quản lý lịch đặt</a> |
+    <a href="/admin/add">➕ Thêm xe mới</a> |
+    <a href="/">🏠 Trang chủ</a>
+</p>
+
+<table border="1" cellpadding="10" cellspacing="0" style="margin:auto">
+    <tr>
+        <th>ID</th>
+        <th>Tên xe</th>
+        <th>Hãng</th>
+        <th>Giá</th>
+        <th>Năm</th>
+        <th>Hành động</th>
+    </tr>
+
+    <tr th:each="c : ${cars}">
+        <td th:text="${c.id}"></td>
+        <td th:text="${c.name}"></td>
+        <td th:text="${c.brand.name}"></td>
+        <td th:text="${c.price}"></td>
+        <td th:text="${c.year}"></td>
+        <td>
+            <a th:href="@{'/admin/edit/' + ${c.id}}">✏️ Sửa</a> |
+            <a th:href="@{'/admin/delete/' + ${c.id}}"
+               onclick="return confirm('Xoá xe này?')">🗑 Xoá</a>
+        </td>
+    </tr>
+</table>
+
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Danh sách xe</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<h1>🚗 DANH SÁCH XE</h1>
+
+<p>
+    <a href="/">🏠 Trang chủ</a> |
+    <a href="/admin">⚙️ Admin</a>
+</p>
+
+<table border="1" cellpadding="10" cellspacing="0">
+    <thead>
+    <tr>
+        <th>Tên xe</th>
+        <th>Giá (USD)</th>
+        <th>Năm</th>
+        <th>Hành động</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr th:each="c : ${cars}">
+        <td th:text="${c.name}"></td>
+        <td th:text="${c.price}"></td>
+        <td th:text="${c.year}"></td>
+        <td>
+            <a th:href="@{/cars/{id}(id=${c.id})}" class="detail-link">
+                🔍 Xem chi tiết
+            </a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+<p>
+    <a href="/">🏠 Trang chủ</a> |
+    <a href="/admin">⚙️ Admin</a>
+</p>
+
+</body>
+</html>

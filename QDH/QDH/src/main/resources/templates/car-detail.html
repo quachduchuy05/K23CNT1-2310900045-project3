@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${car.name}">Chi tiết xe</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<div class="car-detail">
+
+    <div class="car-image">
+        <img th:src="@{'/img/' + ${car.image}}" alt="Ảnh xe">
+    </div>
+
+    <div class="car-info">
+        <h1 th:text="${car.name}"></h1>
+
+        <p><b>Hãng:</b> <span th:text="${car.brand.name}"></span></p>
+        <p><b>Giá:</b> <span th:text="${car.price}"></span> USD</p>
+        <p><b>Năm sản xuất:</b> <span th:text="${car.year}"></span></p>
+
+        <p class="desc" th:text="${car.description}"></p>
+
+        <a th:href="@{/booking/add/{id}(id=${car.id})}" class="btn-book">
+            🚗 Đặt lịch lái thử
+        </a>
+
+        <a th:href="@{/cars}" class="back">
+            ← Quay lại danh sách xe
+        </a>
+    </div>
+
+</div>
+
+</body>
+</html>

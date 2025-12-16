@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Trang chủ HUYCHUOI AUTO</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+
+</head>
+<body>
+
+<nav>
+    <li><a href="/cars">Danh sách xe</a></li>
+    <li><a href="/admin">Trang Admin</a></li>
+
+</nav>
+
+<div class="hero">
+    <h1>HUY CHUỐI AUTO</h1>
+</div>
+
+<div class="section">
+    <h2>Xe Sang – Đẳng Cấp – Hiện Đại</h2>
+
+    <div class="cards">
+
+        <!-- bmw -->
+        <div class="card">
+            <a href="/cars/brand/1">
+                <img src="/img/BMW.jpg" alt="BMW" width="200">
+
+            </a>
+        </div>
+
+        <!-- mercedes -->
+        <div class="card">
+            <a href="/cars/brand/2">
+                <img src="/img/Mercedes.jpg" alt="Mercedes" width="200">
+            </a>
+        </div>
+
+        <!-- Rolls Royce -->
+        <div class="card">
+            <a href="/cars/brand/3">
+                <img src="/img/ROLLS-ROYCE.jpg" alt="ROLLS-ROYCE" width="200">
+            </a>
+        </div>
+
+        <!-- Porsche -->
+        <div class="card">
+            <a href="/cars/brand/4">
+                <img src="/img/PORSCHE.jpg" alt="PORSCHE" width="200">
+            </a>
+        </div>
+
+    </div>
+
+    <p>
+        Showroom QDH mang đến những mẫu xe sang hàng đầu thế giới: Porsche, Mercedes, BMW, Rolls-Royce, Pagani…
+        Khẳng định phong cách và đẳng cấp của bạn.
+    </p>
+</div>
+
+</body>
+</html>

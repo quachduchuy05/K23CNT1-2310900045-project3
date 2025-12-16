@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin - Lịch đặt xe</title>
+</head>
+<body>
+
+<h1>📋 DANH SÁCH LỊCH ĐẶT XE</h1>
+
+<p>
+    <a href="/admin">⬅ Quản lý xe</a>
+</p>
+
+<table border="1" cellpadding="10" cellspacing="0">
+    <tr>
+        <th>ID</th>
+        <th>Khách hàng</th>
+        <th>Điện thoại</th>
+        <th>Ngày lái</th>
+        <th>Tên xe</th>
+        <th>Hành động</th>
+    </tr>
+
+    <tr th:each="b : ${bookings}">
+        <td th:text="${b.id}"></td>
+        <td th:text="${b.customerName}"></td>
+        <td th:text="${b.phone}"></td>
+        <td th:text="${b.bookingDate}"></td>
+        <td th:text="${b.car.name}"></td>
+        <td>
+            <a th:href="@{'/admin/booking/delete/' + ${b.id}}"
+               onclick="return confirm('Xoá lịch này?')">
+                🗑 Xoá
+            </a>
+        </td>
+    </tr>
+</table>
+
+</body>
+</html>

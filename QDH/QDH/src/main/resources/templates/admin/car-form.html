@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Form xe</title>
+</head>
+<body>
+
+<h1>📝 THÔNG TIN XE</h1>
+
+<form th:action="@{/admin/save}" th:object="${car}" method="post">
+
+    <input type="hidden" th:field="*{id}"/>
+
+    <p>
+        Tên xe: <br>
+        <input type="text" th:field="*{name}" required>
+    </p>
+
+    <p>
+        Giá: <br>
+        <input type="number" th:field="*{price}" required>
+    </p>
+
+    <p>
+        Năm sản xuất: <br>
+        <input type="number" th:field="*{year}">
+    </p>
+
+    <p>
+        Ảnh (tên file): <br>
+        <input type="text" th:field="*{image}">
+    </p>
+
+    <p>
+        Mô tả: <br>
+        <textarea th:field="*{description}"></textarea>
+    </p>
+
+    <p>
+        Hãng xe: <br>
+        <select th:field="*{brand}">
+            <option th:each="b : ${brands}"
+                    th:value="${b}"
+                    th:text="${b.name}">
+            </option>
+        </select>
+    </p>
+
+    <button type="submit">💾 Lưu</button>
+    <a href="/admin">⬅ Quay lại</a>
+
+</form>
+
+</body>
+</html>
